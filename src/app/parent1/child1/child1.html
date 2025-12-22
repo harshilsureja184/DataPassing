@@ -1,0 +1,32 @@
+<div class="modal fade" id="contactModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ contact?.name ? 'Edit Contact' : 'Add Contact' }}
+                </h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input class="form-control mb-2" placeholder="Name" [(ngModel)]="contact.name" />
+
+                <input class="form-control mb-2" placeholder="Email" [(ngModel)]="contact.email" />
+
+                <input class="form-control mb-2" placeholder="Phone" [(ngModel)]="contact.phone" />
+
+                <input class="form-control mb-2" placeholder="City" [(ngModel)]="contact.city" />
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-success" data-bs-dismiss="modal" (click)="onSave()">
+                    Save
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

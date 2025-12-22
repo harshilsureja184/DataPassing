@@ -1,0 +1,14 @@
+<h3>Name: {{ name() }}</h3>
+<h3>Age: {{ age() }}</h3>
+
+<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+  Open Modal
+</button>
+
+<app-child-signal
+  [name]="name()"
+  [age]="age()"
+  (nameChange)="changeName($event)"
+  (inc)="incrementAge()"
+  (dec)="decrementAge()">
+</app-child-signal>

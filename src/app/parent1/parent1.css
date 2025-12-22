@@ -1,0 +1,101 @@
+.childFrm {
+  width: 100%;
+  max-width: 480px;
+  margin: 30px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Heading */
+.childFrm h3 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* No users message */
+.childFrm .no-users {
+  font-style: italic;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* User card styling */
+.user-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* User info text */
+.user-card p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #1f2937;
+}
+
+/* Action buttons container */
+.action-btns {
+  margin-top: 12px;
+}
+
+/* Buttons styling */
+.user-card .edit-btn,
+.user-card .delete-btn {
+  padding: 10px 18px;
+  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.2s;
+}
+
+/* Edit button */
+.user-card .edit-btn {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(251, 191, 36, 0.3);
+}
+
+.user-card .edit-btn:hover {
+  background: linear-gradient(90deg, #d97706, #b45309);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(251, 191, 36, 0.4);
+}
+
+/* Delete button */
+.user-card .delete-btn {
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(239, 68, 68, 0.3);
+}
+
+.user-card .delete-btn:hover {
+  background: linear-gradient(90deg, #b91c1c, #991b1b);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Responsive tweaks */
+@media (max-width: 500px) {
+  .user-card {
+    padding: 18px 20px;
+  }
+
+  .user-card .edit-btn,
+  .user-card .delete-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
