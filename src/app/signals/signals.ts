@@ -11,17 +11,10 @@ import { ChildSignal } from './child-signal/child-signal';
 export class Signals {
 
   name = signal('Harshil');
- 
+
   age = signal(25);
 
   com = computed(() => this.name() + " " + this.age());
-
-  constructor() {
-    effect(() => {
-      console.log('Parent hook -> name:', this.name(), 'age:', this.age());
-      console.log('Computed value:', this.com());
-    });
-  }
 
   changeName(newName: string) {
     this.name.set(newName);
@@ -34,7 +27,4 @@ export class Signals {
   decrementAge() {
     this.age.update(a => a - 1);
   }
-
-
-  
 }

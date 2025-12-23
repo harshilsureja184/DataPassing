@@ -3,30 +3,14 @@
     <div class="modal-content">
 
       <div class="modal-body">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Enter new name"
-          [(ngModel)]="newNameModel">
+        <input type="text" class="form-control" placeholder="Enter new name" [(ngModel)]="newNameModel">
       </div>
 
       <div class="modal-footer">
-        <button
-          class="btn btn-success"
-          data-bs-dismiss="modal"
-          (click)="submitName()">
+        <button class="btn btn-success" data-bs-dismiss="modal" (click)="submitName()">
           Change Name
         </button>
-
-        <button class="btn btn-secondary" (click)="inc.emit()">
-          Increment Age
-        </button>
-
-        <button class="btn btn-warning" (click)="dec.emit()">
-          Decrement Age
-        </button>
       </div>
-
     </div>
   </div>
 </div>

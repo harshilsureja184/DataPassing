@@ -13,23 +13,26 @@ export class ChildSignal {
   age = input<number>(0);
 
   nameChange = output<string>();
-  inc = output<void>();
-  dec = output<void>();
 
-  // bridge variable for ngModel
   newNameModel = '';
-
   newName = signal('');
 
   constructor() {
     effect(() => {
-      console.log('Child hook -> inputs:', this.name(), this.age());
+      console.log('Child effect -> name:', this.name());
+    });
+
+    effect(() => {
+      console.log('Child effect -> age changed:', this.age());
+
+      if (this.age() > 30) {
+        console.log('Age is above 30');
+      }
     });
   }
 
   submitName() {
     this.newName.set(this.newNameModel);
-    console.log('Child -> submitting name:', this.newName());
     this.nameChange.emit(this.newName());
   }
 }

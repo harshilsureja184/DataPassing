@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, SimpleChange } from '@angular/core';
+import { Component, input, output, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -8,27 +8,42 @@ import { FormsModule } from '@angular/forms';
   imports: [CommonModule, FormsModule],
   templateUrl: './child1.html'
 })
-export class Child1 implements OnChanges {
+export class Child1 {
 
-  @Input() contact: any = {
+  contact = input<any>({
     name: '',
     email: '',
     phone: '',
     city: ''
-  };
+  });
 
-  @Output() save = new EventEmitter<any>();
+  save = output<any>();
+
+  formContact = signal({
+    name: '',
+    email: '',
+    phone: '',
+    city: ''
+  });
+
+  constructor() {
+    effect(() => {
+      const incoming = this.contact();
+      const current = this.formContact();
+
+      if (
+        incoming.name !== current.name ||
+        incoming.email !== current.email ||
+        incoming.phone !== current.phone ||
+        incoming.city !== current.city
+      ) {
+        this.formContact.set({ ...incoming });
+        console.log('Child effect -> contact synced');
+      }
+    });
+  }
 
   onSave() {
-    this.save.emit({ ...this.contact });
+    this.save.emit({ ...this.formContact() });
   }
-
-  ngOnChanges(changes :SimpleChanges): void {
-    if (changes['email'])
-    {
-      console.log("Email Change")
-    }
-  }
-
-
 }
